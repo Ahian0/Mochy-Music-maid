@@ -2,14 +2,6 @@ name: CI & Debug Build
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ '**' ]
-    paths-ignore:
-      - 'README.md'
-      - 'docs/**'
-      - 'fastlane/**'
-      - 'assets/**'
-      - '.github/**/*.md'
 
 permissions:
   contents: read

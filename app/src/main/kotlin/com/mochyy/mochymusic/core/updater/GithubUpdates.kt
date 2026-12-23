@@ -13,8 +13,9 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 
-const val GithubOwner = "realidkroo"
-const val GithubRepo = "Mochy-Music"
+// el repositorio de este fork, lo pone GitHub Actions al compilar (ver app/build.gradle.kts)
+const val GithubOwner = BuildConfig.REPO_OWNER
+const val GithubRepo = BuildConfig.REPO_NAME
 
 const val GithubProfileUrl = "https://github.com/$GithubOwner"
 const val GithubRepoUrl = "https://github.com/$GithubOwner/$GithubRepo"

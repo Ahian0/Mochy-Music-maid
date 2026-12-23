@@ -22,21 +22,21 @@ internal class GirlLayer(val res: Int, val x: Float, val y: Float, val w: Float,
 internal object GirlArt {
     // the girl plus a little room for her hair to swing into, the rest of the canvas is empty
     const val FrameLeft = 225f
-    const val FrameTop = 178f
+    const val FrameTop = 160f
     const val FrameWidth = 1149f
-    const val FrameHeight = 1858f
+    const val FrameHeight = 1876f
 
     // how far across the frame her fingertips reach, so layouts can keep the phone on screen
     const val FingertipsAcross = 0.965f
 
-    val Base = GirlLayer(R.drawable.onboarding_girl_base, 255f, 208f, 1079f, 1828f)
-    val Hair = GirlLayer(R.drawable.onboarding_girl_hair, 421f, 210f, 631f, 637f)
-    val EyeLeft = GirlLayer(R.drawable.onboarding_girl_eye_l, 563f, 507f, 127f, 70f)
-    val EyeRight = GirlLayer(R.drawable.onboarding_girl_eye_r, 769f, 543f, 126f, 73f)
-    val EyeLeftShut = GirlLayer(R.drawable.onboarding_girl_eye_l_closed, 562f, 528f, 122f, 37f)
-    val EyeRightShut = GirlLayer(R.drawable.onboarding_girl_eye_r_closed, 778f, 571f, 125f, 32f)
-    val Mouth = GirlLayer(R.drawable.onboarding_girl_mouth, 663f, 636f, 98f, 107f)
-    val Hand = GirlLayer(R.drawable.onboarding_girl_phone_hand, 978f, 762f, 356f, 282f)
+    val Base = GirlLayer(R.drawable.onboarding_girl_base, 331f, 297f, 1030f, 1739f)
+    val Hair = GirlLayer(R.drawable.onboarding_girl_hair, 437f, 184f, 596f, 771f)
+    val EyeLeft = GirlLayer(R.drawable.onboarding_girl_eye_l, 546f, 540f, 160f, 158f)
+    val EyeRight = GirlLayer(R.drawable.onboarding_girl_eye_r, 764f, 540f, 160f, 158f)
+    val EyeLeftShut = GirlLayer(R.drawable.onboarding_girl_eye_l_closed, 543f, 625f, 164f, 51f)
+    val EyeRightShut = GirlLayer(R.drawable.onboarding_girl_eye_r_closed, 763f, 625f, 164f, 51f)
+    val Mouth = GirlLayer(R.drawable.onboarding_girl_mouth, 689f, 718f, 92f, 67f)
+    val Hand = GirlLayer(R.drawable.onboarding_girl_phone_hand, 959f, 861f, 366f, 246f)
     val MotionLines = GirlLayer(R.drawable.onboarding_girl_motion, 938f, 763f, 79f, 217f)
 
     // the phone she holds, drawn in code so its screen can hold anything, a video later
@@ -50,11 +50,11 @@ internal object GirlArt {
     const val PhoneBezel = 3.4f
 
     // the points things turn on: her neck, the wrist under the phone, the wrist of the hand on her hoodie
-    const val NeckX = 725f
-    const val NeckY = 812f
+    const val NeckX = 735f
+    const val NeckY = 850f
     const val WristX = 1125f
     const val WristY = 1120f
-    const val RestingWristX = 405f
+    const val RestingWristX = 450f
     const val RestingWristY = 1600f
 
     // eyes shut toward the bottom of the closed lash curve, the mouth eases from its top lip
@@ -231,17 +231,14 @@ internal class GirlMotion(seed: Long = System.nanoTime()) {
     }
 
     private fun baseWeights(): Array<BaseWeights> {
-        val strings = listOf(
-            Drawstring(512f, 995f, 495f, 1392f, phase = 0f),
-            Drawstring(840f, 930f, 860f, 1310f, phase = 1.1f),
-        )
+        val strings = emptyList<Drawstring>()
         val list = ArrayList<BaseWeights>()
         for (i in 0 until baseRest.size / 2) {
             val x = baseRest[2 * i]
             val y = baseRest[2 * i + 1]
-            val head = ellipseWeight(x, y, 720f, 542f, 230f, 250f, 1.25f)
+            val head = ellipseWeight(x, y, 735f, 585f, 230f, 250f, 1.25f)
             val cuff = smoothstep(0f, 1f, 1f - hypot(x - 1125f, y - 1135f) / 190f)
-            val hand = ellipseWeight(x, y, 462f, 1675f, 100f, 125f, 1.3f)
+            val hand = ellipseWeight(x, y, 468f, 1680f, 110f, 120f, 1.3f)
             var string = 0f
             var stringPhase = 0f
             for (s in strings) {

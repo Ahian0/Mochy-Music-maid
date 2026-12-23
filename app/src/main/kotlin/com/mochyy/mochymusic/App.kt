@@ -1,4 +1,5 @@
 // App.kt
+// Nyamelo: started life as a fork of Mochy Music (github.com/realidkroo/mochy-music), modified December 2026, GPL-3.0
 
 package com.mochyy.mochymusic
 

@@ -1,0 +1,60 @@
+name: Compilar Nyamelo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, nyamelo ]
+    paths-ignore: [ '**.md', 'docs/**', 'fastlane/**' ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nyamelo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK arm64
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+      STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
+      DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+      ONEDRIVE_CLIENT_ID: ${{ secrets.ONEDRIVE_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-disabled: true
+      - name: Preparar la firma
+        run: |
+          mkdir -p ~/.android app/keystore
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 --decode > app/keystore/release.keystore
+          else
+            echo "::warning::Sin firma propia: para actualizar habrá que desinstalar la versión anterior"
+          fi
+          [ -f ~/.android/debug.keystore ] || keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+      - name: Compilar
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleArm64FossRelease --no-configuration-cache --console=plain --warning-mode summary
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Nyamelo-arm64
+          path: app/build/outputs/apk/**/*.apk
+          retention-days: 30
+      - name: Borrar la firma
+        if: always()
+        run: rm -f app/keystore/release.keystore

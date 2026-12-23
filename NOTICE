@@ -1,0 +1,13 @@
+Nyamelo
+=======
+Nyamelo es una versión modificada de Mochy Music, creada por realidkroo:
+https://github.com/realidkroo/mochy-music
+
+Modificada en diciembre de 2026: nombre, identificador de la app, personaje,
+íconos, logo, repositorio de actualizaciones y compilación automática.
+
+Mochy Music es a su vez un fork de ViviMusic (vivizzz007), construido sobre
+Metrolist (Mostafa Alagamy). Los demás créditos están en README.md y en la
+pantalla "Acerca de".
+
+Licencia: GNU General Public License v3.0 (ver LICENSE). Sin garantía.

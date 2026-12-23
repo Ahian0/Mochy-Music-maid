@@ -131,6 +131,12 @@ private val LeadDevs =
 private val BaseCredits =
     listOf(
         CreditEntry(
+            name = "Mochy Music",
+            subtitle = "by realidkroo · the app Nyamelo was forked from",
+            githubUser = "realidkroo",
+            url = "https://github.com/realidkroo/Mochy-Music",
+        ),
+        CreditEntry(
             name = "vivizzz007",
             subtitle = "Vivimusic dev, The base of this app",
             githubUser = "vivizzz007",
@@ -490,7 +496,7 @@ private fun ColumnScope.AboutSheetContent(
     Box(Modifier.fillMaxWidth()) {
         // zero-size layout places the spinning ring behind the top icon without pushing the column down
         VersionRing(
-            text = "MOCHY $installed",
+            text = "NYAMELO $installed",
             scrollProgress = { scrollState.value / ringScrollRangePx },
             modifier =
                 Modifier

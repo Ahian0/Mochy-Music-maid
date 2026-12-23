@@ -1,3 +1,4 @@
+// Nyamelo, built on top of Mochy Music by realidkroo (https://github.com/realidkroo/mochy-music) - GPL-3.0
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import com.android.build.api.dsl.ApplicationExtension
 import java.util.Properties
@@ -31,11 +32,16 @@ extensions.configure<ApplicationExtension> {
 
     defaultConfig {
         // a new id since 10.0.0's own key, so it installs next to the old debug-key mochy and people can still back that one up
-        applicationId = "com.mochy.mochymusic"
+        applicationId = "com.nyamelo.music"
         minSdk = 24
         targetSdk = 37
         versionCode = 87
         versionName = "10.5.0 build#1327"
+
+        // de donde busca actualizaciones: el fork que compila; sin definir queda un nombre imposible y no ofrece las de Mochy
+        val ownRepo = (localProperties.getProperty("GITHUB_REPOSITORY") ?: System.getenv("GITHUB_REPOSITORY") ?: "").split("/")
+        buildConfigField("String", "REPO_OWNER", "\"${ownRepo.getOrNull(0)?.ifBlank { null } ?: "sin_definir"}\"")
+        buildConfigField("String", "REPO_NAME", "\"${ownRepo.getOrNull(1)?.ifBlank { null } ?: "sin_definir"}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

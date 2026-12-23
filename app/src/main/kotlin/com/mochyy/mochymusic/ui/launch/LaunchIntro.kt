@@ -427,23 +427,22 @@ private fun Density.placementAt(state: LaunchIntroState, size: IntSize): MarkPla
 /** the two marks, in the splash drawable's units, ready to draw at any scale */
 private class LaunchMarkArt {
     private val triangle = path(
-        "M163.5 96.3493C180.167 105.972 180.167 130.028 163.5 139.651L108 171.694C91.3333 181.316 " +
-            "70.5 169.288 70.5 150.043V85.9569C70.5 66.7119 91.3333 54.6838 108 64.3063L163.5 96.3493Z"
+        "M74 84C74 73 86 69 94 76L106 87C114 85 122 85 130 87L142 76C150 69 162 73 162 84V128C162 154 142 170 118 170C94 170 74 154 74 128Z"
     )
     // the face: the little chevron and the smile under it
-    private val face = path("M97 112L108.5 98L120 112M110.325 125C111.871 133.439 121.868 148.704 142.944 149.92")
+    private val face = path("M89 122L98 111L107 122M129 122L138 111L147 122M103 139C105 148 116 148 118 139C120 148 131 148 133 139")
     private val mask = Path().apply { addCircle(Pivot.x, Pivot.y, SplashMaskRadius, Path.Direction.CW) }
 
     // ic_splash_mark: a white shape with a dark outline and a dark face
     private val fill = paint(android.graphics.Color.WHITE) { style = Paint.Style.FILL }
     private val darkOutline = paint(0xFF212121.toInt()) {
         style = Paint.Style.STROKE
-        strokeWidth = 19f
+        strokeWidth = 16f
         strokeJoin = Paint.Join.ROUND
     }
     private val darkFace = paint(0xFF212121.toInt()) {
         style = Paint.Style.STROKE
-        strokeWidth = 11f
+        strokeWidth = 10f
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
@@ -451,12 +450,12 @@ private class LaunchMarkArt {
     // ic_mochy_mark: the same outline and face, white, nothing filled
     private val lightOutline = paint(android.graphics.Color.WHITE) {
         style = Paint.Style.STROKE
-        strokeWidth = 19f
+        strokeWidth = 16f
         strokeJoin = Paint.Join.ROUND
     }
     private val lightFace = paint(android.graphics.Color.WHITE) {
         style = Paint.Style.STROKE
-        strokeWidth = 11f
+        strokeWidth = 10f
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
