@@ -21,41 +21,41 @@ internal class GirlLayer(val res: Int, val x: Float, val y: Float, val w: Float,
 
 internal object GirlArt {
     // the girl plus a little room for her hair to swing into, the rest of the canvas is empty
-    const val FrameLeft = 225f
-    const val FrameTop = 160f
-    const val FrameWidth = 1149f
-    const val FrameHeight = 1876f
+    const val FrameLeft = 90f
+    const val FrameTop = 95f
+    const val FrameWidth = 1335f
+    const val FrameHeight = 1941f
 
     // how far across the frame her fingertips reach, so layouts can keep the phone on screen
-    const val FingertipsAcross = 0.965f
+    const val FingertipsAcross = 0.985f
 
-    val Base = GirlLayer(R.drawable.onboarding_girl_base, 331f, 297f, 1030f, 1739f)
+    val Base = GirlLayer(R.drawable.onboarding_girl_base, 105f, 111f, 1304f, 1925f)
     val Hair = GirlLayer(R.drawable.onboarding_girl_hair, 437f, 184f, 596f, 771f)
-    val EyeLeft = GirlLayer(R.drawable.onboarding_girl_eye_l, 546f, 540f, 160f, 158f)
-    val EyeRight = GirlLayer(R.drawable.onboarding_girl_eye_r, 764f, 540f, 160f, 158f)
-    val EyeLeftShut = GirlLayer(R.drawable.onboarding_girl_eye_l_closed, 543f, 625f, 164f, 51f)
-    val EyeRightShut = GirlLayer(R.drawable.onboarding_girl_eye_r_closed, 763f, 625f, 164f, 51f)
-    val Mouth = GirlLayer(R.drawable.onboarding_girl_mouth, 689f, 718f, 92f, 67f)
-    val Hand = GirlLayer(R.drawable.onboarding_girl_phone_hand, 959f, 861f, 366f, 246f)
+    val EyeLeft = GirlLayer(R.drawable.onboarding_girl_eye_l, 594f, 475f, 151f, 109f)
+    val EyeRight = GirlLayer(R.drawable.onboarding_girl_eye_r, 807f, 471f, 136f, 110f)
+    val EyeLeftShut = GirlLayer(R.drawable.onboarding_girl_eye_l_closed, 599f, 517f, 130f, 56f)
+    val EyeRightShut = GirlLayer(R.drawable.onboarding_girl_eye_r_closed, 816f, 507f, 118f, 57f)
+    val Mouth = GirlLayer(R.drawable.onboarding_girl_mouth, 724f, 628f, 98f, 68f)
+    val Hand = GirlLayer(R.drawable.onboarding_girl_phone_hand, 1322f, 745f, 71f, 147f)
     val MotionLines = GirlLayer(R.drawable.onboarding_girl_motion, 938f, 763f, 79f, 217f)
 
     // the phone she holds, drawn in code so its screen can hold anything, a video later
-    const val PhoneCenterX = 1141.9f
-    const val PhoneCenterY = 845.4f
-    const val PhoneWidth = 249.7f
-    const val PhoneHeight = 537.8f
-    const val PhoneTilt = 6.31f
-    const val PhoneRadius = 26f
-    const val PhoneBorder = 2.6f
-    const val PhoneBezel = 3.4f
+    const val PhoneCenterX = 1286.7f
+    const val PhoneCenterY = 741.9f
+    const val PhoneWidth = 160f
+    const val PhoneHeight = 320f
+    const val PhoneTilt = 11.9f
+    const val PhoneRadius = 21f
+    const val PhoneBorder = 2f
+    const val PhoneBezel = 4f
 
     // the points things turn on: her neck, the wrist under the phone, the wrist of the hand on her hoodie
-    const val NeckX = 735f
-    const val NeckY = 850f
-    const val WristX = 1125f
-    const val WristY = 1120f
-    const val RestingWristX = 450f
-    const val RestingWristY = 1600f
+    const val NeckX = 775f
+    const val NeckY = 760f
+    const val WristX = 1225f
+    const val WristY = 958f
+    const val RestingWristX = 479f
+    const val RestingWristY = 1464f
 
     // eyes shut toward the bottom of the closed lash curve, the mouth eases from its top lip
     val EyeLeftLid = EyeLeftShut.y + EyeLeftShut.h * 0.8f
@@ -116,6 +116,9 @@ private fun blinkCurve(s: Float): Float = when {
 
 // a hanging drawstring from where it leaves the hood down to its tip
 private class Drawstring(val topX: Float, val topY: Float, val tipX: Float, val tipY: Float, val phase: Float)
+
+// una zona suelta (mechon o cola) que se balancea entera y se funde con lo que tiene al lado
+private class Sway(val x: Float, val y: Float, val rx: Float, val ry: Float, val phase: Float)
 
 // how much each base point follows one of the moving parts, worked out once
 private class BaseWeights(val index: Int, val head: Float, val cuff: Float, val hand: Float, val string: Float, val stringPhase: Float)
@@ -232,17 +235,31 @@ internal class GirlMotion(seed: Long = System.nanoTime()) {
 
     private fun baseWeights(): Array<BaseWeights> {
         val strings = emptyList<Drawstring>()
+        // las puntas del pelo y la cola, que se mecen sueltas
+        val sways = listOf(
+            Sway(225f, 1080f, 70f, 170f, phase = 0f),
+            Sway(1255f, 1210f, 75f, 150f, phase = 1.1f),
+            Sway(1030f, 1300f, 60f, 90f, phase = 1.7f),
+            Sway(170f, 850f, 80f, 80f, phase = 2.6f),
+        )
         val list = ArrayList<BaseWeights>()
         for (i in 0 until baseRest.size / 2) {
             val x = baseRest[2 * i]
             val y = baseRest[2 * i + 1]
-            val head = ellipseWeight(x, y, 735f, 585f, 230f, 250f, 1.25f)
-            val cuff = smoothstep(0f, 1f, 1f - hypot(x - 1125f, y - 1135f) / 190f)
-            val hand = ellipseWeight(x, y, 468f, 1680f, 110f, 120f, 1.3f)
+            val head = ellipseWeight(x, y, 740f, 440f, 300f, 325f, 1.45f)
+            val cuff = ellipseWeight(x, y, 1290f, 800f, 170f, 260f, 1.45f)
+            val hand = ellipseWeight(x, y, 600f, 1440f, 120f, 90f, 1.6f)
             var string = 0f
             var stringPhase = 0f
             for (s in strings) {
                 val weight = stringWeight(s, x, y)
+                if (weight > string) {
+                    string = weight
+                    stringPhase = s.phase
+                }
+            }
+            for (s in sways) {
+                val weight = 1.7f * ellipseWeight(x, y, s.x, s.y, s.rx, s.ry, 2f)
                 if (weight > string) {
                     string = weight
                     stringPhase = s.phase
